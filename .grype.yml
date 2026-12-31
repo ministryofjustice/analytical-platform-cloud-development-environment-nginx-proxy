@@ -147,6 +147,19 @@ ignore:
     # not apply to 3.5.x. Confirm the 3.5.x fix version against the OpenSSL advisory.
     package:
       location: "/usr/local/openresty/openssl3/**"
+  # OpenSSL 3.5.6 bundled in OpenResty: OpenSSL advisory of 2026-12-22
+  # (https://openssl-library.org/news/secadv/20261222.txt). Fixed in OpenSSL 3.5.11,
+  # scheduled for release on 2027-01-26, so no OpenResty image can include it yet.
+  # Remove once the base image ships a bundled OpenSSL >= 3.5.11.
+  - vulnerability: CVE-2026-120664
+    # Rated Low by OpenSSL. Grype reports the fix as 1.0.2zu (legacy branch).
+    # CPU-only denial of service during X.509 path validation; the chain is still
+    # rejected. No listener uses TLS or verifies client certificates and both
+    # proxy_pass targets are plain HTTP. The only verification is Lua's outbound
+    # HTTPS to the Auth0 tenant, which would need Auth0 to be impersonated, and
+    # lua_ssl_verify_depth 5 bounds the cost.
+    package:
+      location: "/usr/local/openresty/openssl3/**"
   # ============================================================================
   # nginx November 2026 security release (nginx 1.29.2 bundled in OpenResty 1.29.2.5)
   # Fixed upstream in nginx 1.30.7 / 1.31.9 (released 2026-11-18). No OpenResty
